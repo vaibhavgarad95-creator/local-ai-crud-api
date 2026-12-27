@@ -1,0 +1,21 @@
+[Unit]
+Description=Local AI CRUD API - FastAPI Application
+After=network.target ollama.service
+Requires=ollama.service
+
+[Service]
+Type=simple
+
+User=vaibhav_garad
+WorkingDirectory=/home/vaibhav_garad/projects/local-ai-crud-api
+
+Environment="PATH=/home/vaibhav_garad/projects/local-ai-crud-api/.venv/bin"
+
+ExecStart=/home/vaibhav_garad/projects/local-ai-crud-api/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
