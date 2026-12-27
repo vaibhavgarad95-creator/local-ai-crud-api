@@ -258,4 +258,8 @@ The service is configured to restart automatically after an unexpected applicati
 
 ## Author
 
-Developed as a hands-on backend engineering project to explore REST APIs, databases, local AI integration, automated testing, and Linux deployment.
+**Vaibhav Garad**
+
+GitHub: [@vaibhavgarad95-creator](https://github.com/vaibhavgarad95-creator)
+
+Developed as a hands-on backend engineering project to demonstrate REST API development, database management, local AI integration, automated testing, and Linux deployment.
