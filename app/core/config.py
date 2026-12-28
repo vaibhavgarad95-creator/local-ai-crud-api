@@ -3,6 +3,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    API_KEY: str = ""
     APP_NAME: str = "Local AI CRUD API"
     ENVIRONMENT: str = "development"
 

@@ -1,4 +1,4 @@
-
+from app.core.security import verify_api_key
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -14,6 +14,7 @@ from app.schemas.record import (
 router = APIRouter(
     prefix="/records",
     tags=["Records"],
+    dependencies=[Depends(verify_api_key)],
 )
 
 

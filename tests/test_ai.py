@@ -1,6 +1,6 @@
 
 import pytest
-
+from app.core.config import settings
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
@@ -43,12 +43,16 @@ def override_get_db():
 
 
 @pytest.fixture
-def client():
+def client(monkeypatch):
+    monkeypatch.setattr(settings, "API_KEY", "test-api-key")
     Base.metadata.create_all(bind=test_engine)
 
     app.dependency_overrides[get_db] = override_get_db
 
-    with TestClient(app) as test_client:
+    with TestClient(
+    app,
+    headers={"X-API-Key": "test-api-key"},
+) as test_client:
         yield test_client
 
     app.dependency_overrides.pop(get_db, None)

@@ -1,4 +1,4 @@
-
+from app.core.security import verify_api_key
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -12,6 +12,7 @@ from app.services.ollama_service import ask_ollama
 router = APIRouter(
     prefix="/ai",
     tags=["AI"],
+    dependencies=[Depends(verify_api_key)],
 )
 
 
